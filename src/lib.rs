@@ -177,6 +177,7 @@ mod util;
     target_os = "macos",
     target_os = "netbsd",
     target_os = "openbsd",
+    target_os = "seele",
     target_os = "redox",
     target_os = "solaris",
 ))]
@@ -226,7 +227,7 @@ cfg_if! {
     } else if #[cfg(target_os = "openbsd")] {
         mod util_libc;
         #[path = "openbsd.rs"] mod imp;
-    } else if #[cfg(target_os = "redox")] {
+    } else if #[cfg(any(target_os = "redox", target_os = "seele"))] {
         mod util_libc;
         #[path = "use_file.rs"] mod imp;
     } else if #[cfg(target_os = "solaris")] {
